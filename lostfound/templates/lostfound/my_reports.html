@@ -1,0 +1,193 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>My Reports | FIND-BACK</title>
+
+<link
+    rel="stylesheet"
+    href="{% static 'lostfound/style.css' %}"
+>
+```
+
+</head>
+
+<body>
+
+```
+<header class="navbar">
+
+    <div class="logo">
+        FIND-BACK
+    </div>
+
+    <nav>
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'home' %}#report">
+            Report Item
+        </a>
+
+        <a href="{% url 'home' %}#items">
+            View Items
+        </a>
+
+        <a href="{% url 'my_reports' %}">
+            My Reports
+        </a>
+
+        <span>
+            Hello, {{ user.username }}
+        </span>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+        {% if user.is_staff %}
+
+            <a href="/admin/">
+                Admin
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+<section class="section">
+
+    <div class="section-title">
+
+        <h2>My Reports</h2>
+
+        <p>
+            Items that you have reported.
+        </p>
+
+    </div>
+
+
+    <div class="items-container">
+
+        {% for item in items %}
+
+        <div class="item-card">
+
+            <div class="item-card-header">
+
+                <h3>
+                    {{ item.item_name }}
+                </h3>
+
+                <span class="status-badge {{ item.status|lower }}">
+                    {{ item.status }}
+                </span>
+
+            </div>
+
+
+            <p>
+                <strong>Location:</strong>
+                {{ item.location }}
+            </p>
+
+
+            <p>
+                <strong>Description:</strong>
+                {{ item.description }}
+            </p>
+
+
+            <p>
+                <strong>Resolution:</strong>
+                {{ item.resolution_status }}
+            </p>
+
+
+            {% if item.photo %}
+
+                <img
+                    src="{{ item.photo.url }}"
+                    alt="{{ item.item_name }}"
+                    class="item-photo"
+                >
+
+            {% endif %}
+
+
+            <div>
+
+                <a
+                    href="{% url 'edit_item' item.id %}"
+                    class="edit-button"
+                >
+                    Edit Item
+                </a>
+
+
+                <a
+                    href="{% url 'delete_item' item.id %}"
+                    class="delete-button"
+                >
+                    Delete Item
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-message">
+
+            <h3>
+                You haven't reported any items yet.
+            </h3>
+
+            <p>
+                Report a lost or found item to see it here.
+            </p>
+
+            <a href="{% url 'home' %}#report">
+                Report an Item
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 FIND-BACK | Lost & Found Management System
+    </p>
+
+</footer>
+```
+
+</body>
+
+</html>

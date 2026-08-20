@@ -16,11 +16,51 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from lostfound.views import home
+from lostfound.views import (
+    home,
+    edit_item,
+    delete_item,
+    resolve_item,
+    register,
+    login_view,
+    logout_view,
+    my_reports,
+)
 from django.conf import settings
 from django.conf.urls.static import static
 urlpatterns = [
+    path(
+    "delete/<int:item_id>/",
+    delete_item,
+    name="delete_item"
+),
     path('admin/', admin.site.urls),
     path('', home, name='home'),
+    path('edit/<int:item_id>/', edit_item, name='edit_item'),
+    path(
+    "resolve/<int:item_id>/",
+    resolve_item,
+    name="resolve_item"
+),
+path(
+    "register/",
+    register,
+    name="register"
+),
+path(
+    "login/",
+    login_view,
+    name="login"
+),
+path(
+    "logout/",
+    logout_view,
+    name="logout"
+),
+path(
+    "my-reports/",
+    my_reports,
+    name="my_reports"
+),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,193 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Item | FIND-BACK</title>
+
+    <link rel="stylesheet" href="{% static 'lostfound/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            FIND-BACK
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'home' %}#report">Report Item</a>
+            <a href="{% url 'home' %}#items">View Items</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Edit Section -->
+    <section class="section">
+
+        <div class="section-title">
+
+            <h2>Edit Item</h2>
+
+            <p>
+                Update the information about this lost or found item.
+            </p>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label for="itemName">
+                        Item Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="itemName"
+                        name="item_name"
+                        value="{{ item.item_name }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="{{ item.location }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        required
+                    >{{ item.description }}</textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="status">
+                        Status
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                    >
+
+                        <option
+                            value="Lost"
+                            {% if item.status == "Lost" %}selected{% endif %}
+                        >
+                            Lost Item
+                        </option>
+
+                        <option
+                            value="Found"
+                            {% if item.status == "Found" %}selected{% endif %}
+                        >
+                            Found Item
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                {% if item.photo %}
+
+                <div class="form-group">
+
+                    <label>
+                        Current Photo
+                    </label>
+
+                    <img
+                        src="{{ item.photo.url }}"
+                        alt="{{ item.item_name }}"
+                        class="item-photo"
+                    >
+
+                </div>
+
+                {% endif %}
+
+
+                <div class="form-group">
+
+                    <label for="photo">
+                        Replace Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photo"
+                        name="photo"
+                        accept="image/*"
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                >
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 FIND-BACK | Lost & Found Management System
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
