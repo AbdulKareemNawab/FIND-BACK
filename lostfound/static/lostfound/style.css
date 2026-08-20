@@ -394,3 +394,143 @@ footer {
     text-align: center;
     
 }
+
+.edit-button,
+.delete-button {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 12px;
+    margin-right: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.edit-button {
+    background: #2563eb;
+    color: white;
+}
+
+.edit-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.delete-button {
+    background: #dc2626;
+    color: white;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+/* Mark as Resolved button */
+.resolve-button {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 12px;
+    margin-right: 8px;
+    background: #16a34a;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.resolve-button:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+
+/* Search section */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+
+/* Search input */
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.search-form input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* Status dropdown */
+.search-form select {
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+    min-width: 150px;
+}
+
+.search-form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* Search button */
+.search-form button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.search-form button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form input[type="text"],
+    .search-form select,
+    .search-form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+
+
