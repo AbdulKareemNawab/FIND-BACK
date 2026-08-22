@@ -165,8 +165,7 @@ def register(request):
 def login_view(request):
 
     if request.method == "POST":
-        if not request.user.is_authenticated:
-            return redirect("login")
+        
         username = request.POST.get("username")
         password = request.POST.get("password")
 
